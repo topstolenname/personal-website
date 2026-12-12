@@ -6,7 +6,7 @@
   "site": "mindlink.dev",
   "github": "github.com/topstolenname",
   "linkedin": "linkedin.com/in/john-jessup25",
-  "summary": "Most senior bench technician at Geek Squad (Best Buy Store #259), CompTIA A+, Network+ and Security+ certified and an Apple Certified Repair Technician. I design agentic tooling that pairs small language models with scripted tools, and build AI governance experiments where every claim is mapped to a test. Seeking enterprise AI integration, AI solutions and AI architecture roles.",
+  "summary": "Senior bench technician at Geek Squad, where I diagnose and repair Windows and macOS systems and handle Apple warranty service. I design agentic tooling that pairs small language models with scripted tools, and build AI governance experiments where every claim is mapped to a test. Looking for IT support and systems roles, with AI integration as my long-term focus.",
   "selectedWork": [
     {
       "title": "MCX: Meta-Concord reference implementation",
@@ -31,9 +31,9 @@
   ],
   "experience": [
     {
-      "title": "Advanced Repair Agent",
-      "org": "Best Buy / Geek Squad, Store #259",
-      "period": "Apr 2021 – Present",
+      "title": "Advanced Repair Agent (previously Consultation Agent)",
+      "org": "Geek Squad, Best Buy · Lexington, KY",
+      "period": "2021 – Present",
       "bullets": [
         "Most senior bench technician in the store; mentor newer associates and take the most complex escalations.",
         "Diagnose and repair hardware and software faults across Windows and macOS, including data recovery, NVMe/SSD cloning and migration, BIOS/UEFI issues, and malware remediation."
@@ -50,11 +50,15 @@
     }
   ],
   "earlierRoles": [
-    { "title": "Sales", "org": "Tesla" },
+    { "title": "Customer Experience Specialist", "org": "Tesla (2017 – 2018)" },
     { "title": "City Letter Carrier", "org": "United States Postal Service" },
     { "title": "Customer Service Specialist", "org": "Top Drawer Furniture (furniture retail)" }
   ],
-  "certifications": ["CompTIA A+", "CompTIA Network+", "CompTIA Security+", "Apple Certified Repair Technician"],
+  "certifications": [
+    "Apple service certification (Apple Authorized Service Provider program)",
+    "Google Technical Support Fundamentals (Coursera)",
+    "Previously held: CompTIA A+, Network+ and Security+ (expired)"
+  ],
   "education": [
     { "degree": "B.S. Information Technology, AI concentration", "school": "Strayer University", "period": "In progress" },
     { "degree": "General studies coursework", "school": "University of Kentucky", "period": "2008 – 2010" }
