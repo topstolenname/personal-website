@@ -1,0 +1,757 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = "Kentucky's government tech workforce: a diagnosis";
+const description = "What the public record shows about Kentucky state and local government IT capacity as of December 2026, with every figure linked to its source, and what a repair could look like.";
+const date = '2026-12-16';
+const tags = ['kentucky', 'public-sector', 'ai-governance', 'workforce', 'zero-trust'];
+---
+
+<BaseLayout title={title} description={description} ogType="article">
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <header class="mb-8 fade-in">
+      <a href="/writing" class="font-mono text-xs text-terminal-green hover:text-alert-amber transition-colors">← All writing</a>
+      <div class="flex items-center gap-3 mt-6 mb-4 flex-wrap">
+        <span class="font-mono text-[10px] text-terminal-green uppercase border border-terminal-green/50 px-2 py-0.5 rounded">Report</span>
+        <time class="font-mono text-xs text-text-secondary/50" datetime={date}>{date}</time>
+        <span class="font-mono text-xs text-text-secondary/60">by Tristan Jessup</span>
+      </div>
+      <h1 class="font-mono text-2xl sm:text-3xl font-bold text-text-secondary">{title}</h1>
+      <div class="flex items-center gap-2 mt-4 flex-wrap">
+        {tags.map((tag) => (
+          <span class="font-mono text-[10px] text-text-secondary/50 px-2 py-0.5 border border-border-color rounded">#{tag}</span>
+        ))}
+      </div>
+    </header>
+
+    <div class="kyw">
+<p class="deck">I fix machines for a living. The method works on bigger systems too: write down the symptoms, take readings, and only then talk about repair. Every reading on this page links to the public record it came from.</p>
+  <p class="by">Sources checked December 15 and 16, 2026. Researched and built with AI assistance, with each claim checked against a primary source. Anything that couldn't be verified was cut or moved to <a href="#gaps">the list of unknowns</a>.</p>
+<div class="intake">
+    <table>
+      <caption>Intake sheet</caption>
+      <thead><tr><th scope="col">Symptom</th><th scope="col">Reading</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Statewide tech grade</th><td><span class="big">B−</span> in the 2026 Digital States Survey. 43 states graded higher.</td><td><a class="r" href="#s4">4</a></td></tr>
+        <tr><th scope="row">AI oversight</th><td>In October 2024, cabinets could audit <span class="big">half</span> of 38 AI systems. A law and a statewide policy followed in 2025. No public update on audit capacity since.</td><td><a class="r" href="#s5">5</a><a class="r" href="#s6">6</a><a class="r" href="#s9">9</a></td></tr>
+        <tr><th scope="row">Local cyber funding</th><td>Federal grant to Kentucky fell from <span class="big">$7.41M</span> to <span class="big">$1.82M</span>, and the smaller award was put on hold. The program lapsed again on September 30, 2026.</td><td><a class="r" href="#s18">18</a><a class="r" href="#s21">21</a></td></tr>
+        <tr><th scope="row">Pay structure</th><td><span class="big">349 of 1,317</span> state job classifications were recommended for a higher pay grade in 2023. IT classifications went into a separate review.</td><td><a class="r" href="#s23">23</a><a class="r" href="#s22">22</a></td></tr>
+        <tr><th scope="row">Legacy systems</th><td>Replacing one vehicle-registration mainframe took from <span class="big">2015 to January 2024</span>.</td><td><a class="r" href="#s24">24</a></td></tr>
+        <tr><th scope="row">What's working</th><td><span class="big">First place</span> nationally for public safety and justice systems in the same 2026 survey.</td><td><a class="r" href="#s4">4</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+<!-- 1 -->
+<section class="sec" id="pressure">
+  <div class="tag"><span>Reading 1 of 5<br>National pressure</span></div>
+  <div class="body">
+    <h2>Every state CIO is being asked for the same scarce skills</h2>
+    <p class="lede">For more than a decade, cybersecurity sat at the top of the state CIO priority list. For 2026, artificial intelligence replaced it.<a class="r" href="#s1">1</a></p>
+    <p>Workforce doesn't get its own line on the list. It sits inside the first entry, where "workforce skills" is named as part of the AI priority, and it shows up again when CIOs are asked what slows them down.<a class="r" href="#s1">1</a><a class="r" href="#s2">2</a> Kentucky is hiring from the same pool as 49 other states, all chasing AI, security, identity and cloud skills at once.</p>
+
+    <div class="fig">
+      <h3>State CIO top ten for 2026</h3>
+      <p class="sub">Bold entries are the ones this page follows into Kentucky.</p>
+      <div class="cols">
+        <div><div class="grp">Strategy and policy</div><ol class="rank" id="rankA"></ol></div>
+        <div><div class="grp">Technologies and tools</div><ol class="rank" id="rankB"></ol></div>
+      </div>
+      <p class="src">Source: NASCIO, State CIO Top 10 Priorities for 2026.<a class="r" href="#s1">1</a></p>
+    </div>
+
+    <div class="fig">
+      <h3>AI rules arrived fast</h3>
+      <p class="sub">Share of state CIOs reporting each measure in place, 2025 survey (open dot) and 2026 survey (filled dot). 51 CIOs responded in 2026.</p>
+      <div class="rows db" id="dumb"></div>
+      <div class="grp" style="margin-top:1.4rem">What CIOs say stands in the way, and what they plan to do, 2026</div>
+      <div class="rows" id="bars"></div>
+      <details><summary>View as table</summary><table id="surveyTable"></table></details>
+      <p class="src">Sources: NASCIO 2026 State CIO Survey;<a class="r" href="#s2">2</a> funding figure as reported by Route Fifty.<a class="r" href="#s3">3</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="standing">
+  <div class="tag"><span>Reading 2 of 5<br>Where Kentucky stands</span></div>
+  <div class="body">
+    <h2>A B− overall, and first in the nation at one thing</h2>
+    <p class="lede">The Center for Digital Government grades all fifty states every two years. In 2026 Kentucky received a B−, alongside Nebraska, South Dakota and West Virginia. Three states scored lower.<a class="r" href="#s4">4</a></p>
+    <p>The same survey gave Kentucky first place in its public safety, emergency management, criminal justice and corrections category.<a class="r" href="#s4">4</a> So the capacity to build good systems exists here. It just isn't evenly spread.</p>
+
+    <div class="fig">
+      <h3>2026 Digital States Survey grades</h3>
+      <p class="sub" id="gradeSub">One square per state, grouped by grade. Kentucky is gold.</p>
+      <div class="controls"><button class="btn" id="viewGrade" type="button" aria-pressed="true">By grade</button><button class="btn" id="viewMap" type="button" aria-pressed="false">By map</button><button class="btn" id="nbBtn" type="button" aria-pressed="false">Highlight Kentucky's seven neighbors</button></div>
+      <ul class="legend" id="gradeLegend"><li><i style="background:var(--ky)"></i>Kentucky</li><li id="nbLegend" hidden><i style="background:var(--s2)"></i>Bordering states</li><li><i style="background:var(--mute)"></i>Other states</li></ul>
+      <ul class="legend" id="mapLegend" hidden></ul>
+      <div class="grades" id="grades"></div>
+      <div class="tilemap" id="tilemap" hidden></div>
+      <details><summary>View as table</summary><table id="gradeTable"></table></details>
+      <p class="src">Source: Center for Digital Government, 2026 Digital States Survey results, September 24, 2026.<a class="r" href="#s4">4</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="ai">
+  <div class="tag"><span>Reading 3 of 5<br>AI governance</span></div>
+  <div class="body">
+    <h2>Kentucky wrote the rules in twelve months. Auditing against them is the unfinished part</h2>
+    <p class="lede">In October 2024, legislative staff counted 38 AI systems in use across seven executive-branch cabinets. Cabinets could audit the performance and capabilities of half of them, and only one cabinet had an AI policy.<a class="r" href="#s5">5</a></p>
+    <p>What happened next deserves credit. Within a year the General Assembly passed a law, the Commonwealth Office of Technology (COT) stood up a governance committee, and a statewide policy took effect. That policy draws hard lines: it bars state agencies from using high-risk AI systems at all, and it says no consequential decision may be made without human review.<a class="r" href="#s9">9</a></p>
+    <p>Rules are the cheap part. Checking that every system follows them takes people who can read a model's behavior, a vendor contract and an audit log. I found no public update on whether the "half" has improved.</p>
+    <p>There is one clear sign of intent. In his 2025 capital recommendations, the state CIO moved an application and AI inventory system from eleventh to fourth of sixteen projects, the only ranking he changed, citing Senate Bill 4.<a class="r" href="#s15">15</a> The 2026–28 budget then authorized its $6 million.<a class="r" href="#s16">16</a></p>
+
+    <div class="fig">
+      <h3>From finding to policy</h3>
+      <div class="controls" id="tlFilters" role="group" aria-label="Filter timeline by actor"></div>
+      <ol class="tl" id="tl"></ol>
+      <p class="src">Sources are linked on each entry.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>38</b><span>AI systems inventoried across seven cabinets, October 2024<a class="r" href="#s5">5</a></span></div>
+      <div class="stat"><b>Half</b><span>could be audited by the cabinets using them<a class="r" href="#s5">5</a></span></div>
+      <div class="stat"><b>$6M</b><span>authorized in the 2026–28 budget for COT's application and AI inventory system<a class="r" href="#s16">16</a></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="money">
+  <div class="tag"><span>Reading 4 of 5<br>Local cyber money</span></div>
+  <div class="body">
+    <h2>The federal grant that paid for local cybersecurity is running out</h2>
+    <p class="lede">The State and Local Cybersecurity Grant Program requires states to pass at least 80% of each award to local governments. Kentucky's awards for federal fiscal years 2022 through 2024 total $16.66 million.<a class="r" href="#s18">18</a></p>
+    <p>Then the curve bends. The final-year award is $1.82 million, it carries a $1.21 million cost share, and as of the Kentucky Office of Homeland Security's 2025 report every FFY 2025 allocation was on hold.<a class="r" href="#s18">18</a> Nationally the program went from $374.9 million available in FY 2023 to $91.75 million in FY 2025,<a class="r" href="#s20">20</a><a class="r" href="#s19">19</a> and its authorization lapsed for a third time on September 30, 2026.<a class="r" href="#s21">21</a></p>
+    <p>The cost share matters as much as the award. By my arithmetic from the report's figures, it was 30% of project cost in FFY 2024 and 40% in FFY 2025. Less federal money, and a bigger local share of what remains.</p>
+
+    <div class="fig">
+      <h3>Kentucky's cybersecurity grant awards by federal fiscal year</h3>
+      <p class="sub">Federal award plus the required cost share, in millions of dollars. The state report lists a cost share only for the last two years.</p>
+      <ul class="legend"><li><i style="background:var(--s1)"></i>Federal award</li><li><i style="background:var(--s2)"></i>Required cost share</li></ul>
+      <div class="chart" id="slcgp"></div>
+      <details><summary>View as table</summary><table id="slcgpTable"></table></details>
+      <p class="src">Source: Kentucky Office of Homeland Security, 2025 Annual Report.<a class="r" href="#s18">18</a> Cost-share percentages are my calculation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="people">
+  <div class="tag"><span>Reading 5 of 5<br>Pay and old systems</span></div>
+  <div class="body">
+    <h2>The state spends real money per employee. Most of the extra isn't salary</h2>
+    <p class="lede">The average executive-branch employee earned $60,723.84 in fiscal year 2023–24. The state spent another $50,084.44 on that employee's benefits, and $36,230.71 of that was retirement contributions.<a class="r" href="#s22">22</a></p>
+    <p>That average covers all 30,092 executive-branch employees, not IT staff, so it can't tell you what a state security engineer makes. What it does show is the shape of the offer: a modest paycheck and a large pension contribution. My read, not the report's: that's a hard sell to an early-career engineer comparing cash offers.</p>
+
+    <div class="fig">
+      <h3>Average annual compensation per state employee, FY 2023–24</h3>
+      <p class="sub">Total $110,808.28. Life insurance ($11.46) is too small to draw.</p>
+      <ul class="legend" id="compLegend"></ul>
+      <div class="segbar" id="comp"></div>
+      <details><summary>View as table</summary><table id="compTable"></table></details>
+      <p class="src">Source: Kentucky Personnel Cabinet, FY 2023–24 Annual Report.<a class="r" href="#s22">22</a></p>
+    </div>
+
+    <h3>The classification system is being rebuilt</h3>
+    <p>In November 2023 the Personnel Cabinet recommended raising the pay grade of 349 of the state's 1,317 job classifications.<a class="r" href="#s23">23</a> Separately, the 2024 General Assembly funded a review of IT classifications, with the Personnel Cabinet, COT and the consultancy Korn Ferry writing new IT job specifications.<a class="r" href="#s22">22</a> I couldn't confirm where that review landed.</p>
+    <div class="fig">
+      <h3>Classifications recommended for a higher pay grade</h3>
+      <div class="meter" role="img" aria-label="349 of 1,317, about 26.5 percent"><i style="width:26.5%"></i></div>
+      <p class="sub" style="margin:0"><b style="color:var(--ink)">349 of 1,317</b>, about 26.5% (my division).</p>
+      <p class="src">Source: Personnel Cabinet classification and compensation report, as reported by Louisville Public Media, November 2023.<a class="r" href="#s23">23</a></p>
+    </div>
+
+    <h3>What old systems cost in time</h3>
+    <p>The Transportation Cabinet's vehicle registration system, KAVIS, replaced a mainframe the cabinet's own release describes as 40 and 45 years old. The project began in 2015. Six modules shipped before the seventh and final one, which went live in January 2024 after county clerk offices paused services.<a class="r" href="#s24">24</a> Every year a system like that stays in service, someone has to know how to keep it alive.</p>
+    <div class="stats">
+      <div class="stat"><b>2015</b><span>KAVIS project begins<a class="r" href="#s24">24</a></span></div>
+      <div class="stat"><b>7</b><span>module releases, the last in January 2024<a class="r" href="#s24">24</a></span></div>
+      <div class="stat"><b>$10M</b><span>requested for Legacy Modernization Phase II in June 2025. The board's later budget update lists no authorization for it<a class="r" href="#s12">12</a><a class="r" href="#s16">16</a></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- levers -->
+<section class="sec" id="levers">
+  <div class="tag"><span>Levers<br>Already within reach</span></div>
+  <div class="body">
+    <h2>Some of the fix already exists, in other states and in Kentucky's own programs</h2>
+    <table class="tbl">
+      <thead><tr><th scope="col">Lever</th><th scope="col">What the record shows</th><th scope="col">Kentucky today</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Hire for skills, not degrees</th><td>Washington's law removing unnecessary two-year and four-year degree requirements took effect June 6, 2024.<a class="r" href="#s25">25</a> Washington placed first for workforce planning in the 2026 survey.<a class="r" href="#s4">4</a> Virginia dropped degree requirements or preferences for almost 90% of classified positions in 2023.<a class="r" href="#s26">26</a></td><td>A 2023 bill letting the Personnel Cabinet count experience or certification in place of a bachelor's degree was recommitted to committee and went no further.<a class="r" href="#s27">27</a></td></tr>
+        <tr><th scope="row">Tuition-free technical credentials</th><td>The Work Ready Kentucky Scholarship covers up to 60 credit hours toward a certificate, diploma or applied associate degree in a high-demand sector, for residents who don't already hold an associate degree. The statute sets no income limit.<a class="r" href="#s28">28</a></td><td>In place. Amended effective July 15, 2026.<a class="r" href="#s28">28</a></td></tr>
+        <tr><th scope="row">A high school on-ramp</th><td>AP Cybersecurity (course 110231) is in Kentucky's 2026–27 career and technical programs of study.<a class="r" href="#s29">29</a></td><td>New this school year.</td></tr>
+        <tr><th scope="row">University cyber programs</th><td>The University of Louisville has held a federal cyber defense education designation since 2014 and won a $580,000 grant in 2024 to expand cybersecurity training.<a class="r" href="#s30">30</a></td><td>In place.</td></tr>
+      </tbody>
+    </table>
+    <p>None of these is a hiring pipeline into state or county government by itself. They're parts on the shelf. Someone has to connect them to actual job classifications and actual openings.</p>
+  </div>
+</section>
+
+<!-- repair -->
+<section class="sec" id="repair">
+  <div class="tag"><span>Repair options<br>Three ways in</span></div>
+  <div class="body">
+    <h2>If you can't hire enough specialists, need fewer of them</h2>
+    <p class="lede">Raising pay and rewriting classifications is slow, necessary work. Three things can move faster: share the people you have, stop running infrastructure nobody needs to run, and build the guardrails into the platform so they don't depend on headcount.</p>
+    <p>Everything in this section is an option to evaluate. The calculators use placeholder inputs you should replace with real quotes.</p>
+
+    <h3>1. Share the people</h3>
+    <p>Kentucky has 120 counties. No county should have to build a security team alone. A pooled team costs each member a fraction of a hire. The model below does the division and shows what a team that size can and can't cover.</p>
+    <div class="fig">
+      <h3>Pooled security team: cost per county</h3>
+      <p class="sub">Drag the inputs. Each cluster below is one pool of counties sharing one team.</p>
+      <div class="calc">
+        <div>
+          <label class="field"><span>Counties per pool <output id="pN"></output></span><input type="range" id="poolN" min="2" max="24" value="10"></label>
+          <label class="field"><span>People on the shared team <output id="pS"></output></span><input type="range" id="poolStaff" min="1" max="8" value="3"></label>
+          <label class="field"><span>Average salary</span><input type="number" id="poolSal" min="30000" max="250000" step="1000" value="95000"></label>
+          <label class="field"><span>Benefits load <output id="pL"></output></span><input type="range" id="poolLoad" min="20" max="100" value="82"></label>
+          <label class="field"><span>Shared tooling, per county per year</span><input type="number" id="poolTool" min="0" max="200000" step="500" value="15000"></label>
+        </div>
+        <div class="out">
+          <b id="poolCost"></b>
+          <p class="cap">per county, per year</p>
+          <div class="counties" id="counties" role="img"></div>
+          <p id="poolText"></p>
+          <p id="poolCover"></p>
+        </div>
+      </div>
+      <p class="note">Placeholders, not findings. The default benefits load is the state executive-branch average for FY 2023–24, which is $50,084.44 on $60,723.84 of salary.<a class="r" href="#s22">22</a> County rates differ. Round-the-clock coverage assumes 1,800 productive hours per person per year.</p>
+    </div>
+
+    <h3>2. Contractor or employee: find the break-even</h3>
+    <p>Staff augmentation gets expensive, and so does turnover. The honest answer depends on what the state can actually pay, which is why the break-even salary is the number to watch.</p>
+    <div class="fig">
+      <h3>Annual cost of one seat</h3>
+      <div class="calc">
+        <div>
+          <label class="field"><span>Contractor bill rate, per hour</span><input type="number" id="cRate" min="30" max="400" step="5" value="135"></label>
+          <label class="field"><span>Employee salary</span><input type="number" id="cSal" min="30000" max="250000" step="1000" value="85000"></label>
+          <label class="field"><span>Benefits load <output id="cL"></output></span><input type="range" id="cLoad" min="20" max="100" value="82"></label>
+          <label class="field"><span>Training, per year</span><input type="number" id="cTrain" min="0" max="50000" step="500" value="5000"></label>
+          <label class="field"><span>Chance the employee leaves in a year <output id="cT"></output></span><input type="range" id="cTurn" min="0" max="50" value="15"></label>
+          <label class="field"><span>Months of contractor backfill when they do <output id="cB"></output></span><input type="range" id="cBack" min="0" max="12" value="4"></label>
+        </div>
+        <div class="out">
+          <div class="vs" id="vs"></div>
+          <b id="cBreak"></b>
+          <p class="cap">break-even salary at this bill rate</p>
+          <p id="cText"></p>
+        </div>
+      </div>
+      <p class="note">Placeholders, not findings. The contractor works 1,920 billable hours. Turnover cost is the chance of leaving times the backfill months at the contractor rate. Replace the bill rate with a real quote before drawing any conclusion. For a real project, COT's Total Cost of Ownership form (COT-F036) is the official version of this math. It costs state staff and contract staff as separate lines over five years.<a class="r" href="#s14">14</a></p>
+    </div>
+
+    <h3>3. Stop running what you don't need to run</h3>
+    <p>A composable architecture splits an AI application into layers with standard interfaces between them. Each layer can be rented as a managed service, and each can be swapped for another vendor's or pulled in-house later.<a class="r" href="#s31">31</a> The staffing consequence is the point: fewer people babysitting servers, more people deciding what the system should and shouldn't do. I use Cloudflare's reference design as the worked example because it's the one I run. The first layer, access, is my addition to their four.</p>
+    <p>Most county services aren't AI at all. They're a form, a database and a file upload. The same platform's web-application pattern covers that ordinary case with the same three pieces: a Worker serves the pages and handles the form, a managed SQL database holds the records, and object storage holds the uploads.<a class="r" href="#s37">37</a> Nobody patches a web server.</p>
+    <div class="fig">
+      <h3>Five layers, and what each asks of a small team</h3>
+      <div class="ex" id="arch"></div>
+      <p class="src">Layer descriptions follow Cloudflare's composable AI reference architecture.<a class="r" href="#s31">31</a> Zero trust follows NIST SP 800-207.<a class="r" href="#s34">34</a> Kentucky policy references are to CIO-126.<a class="r" href="#s9">9</a> The staffing column is my analysis.</p>
+    </div>
+
+    <h3>4. Put the guardrails in the platform</h3>
+    <p>Cloudflare OS is an open-source (Apache 2.0) agent workspace Cloudflare built for its own staff and released for others to fork.<a class="r" href="#s36">36</a> Its design answers several of Kentucky's written requirements in software: agents start with access to nothing, every action through a connector is logged, and actions with side effects wait for a person to approve them. I run two instances, one hosted and one local. Below is how its mechanisms line up against Kentucky's own rules, including the place where they don't.</p>
+    <div class="fig">
+      <h3>Kentucky's requirement, and the mechanism that would carry it</h3>
+      <div class="ex" id="gov"></div>
+      <p class="src">Mechanisms are described from the Cloudflare OS README and review guidelines at commit 57040a4.<a class="r" href="#s36">36</a><a class="r" href="#s38">38</a> The matching to Kentucky rules is my analysis and hasn't been reviewed by COT.</p>
+    </div>
+
+    <h3>Read this before taking any of it to procurement</h3>
+    <ul class="gaps">
+      <li><strong>Early access.</strong> The Cloudflare OS README warns that version 2 is in heavy development with rough edges, and Cloudflare isn't accepting outside contributions beyond small fixes.<a class="r" href="#s36">36</a></li>
+      <li><strong>Hosting.</strong> Running it on your own servers is marked "coming soon." Production use today means a Cloudflare account.<a class="r" href="#s36">36</a></li>
+      <li><strong>Authorization.</strong> Cloudflare for Government announced FedRAMP High and GovRAMP Moderate in August 2026.<a class="r" href="#s32">32</a> The announcement doesn't list which products are inside that boundary, and I found nothing saying Cloudflare OS is. Check the in-scope service list for every layer. Kentucky's own security controls require FedRAMP or StateRAMP certification for cloud services when the data's classification or a regulation calls for enhanced security.<a class="r" href="#s13">13</a></li>
+      <li><strong>GovRAMP.</strong> StateRAMP now goes by GovRAMP. Kentucky doesn't appear on its list of participating governments as of December 15, 2026.<a class="r" href="#s33">33</a></li>
+      <li><strong>Policy.</strong> CIO-126 requires COT approval of agency AI procedures and COT risk review of AI-generated code before deployment.<a class="r" href="#s9">9</a> A platform where staff ask an agent to build small apps needs an approved procedure first.</li>
+      <li><strong>Limits.</strong> No platform fixes a pay grade. These options reduce how many specialists a government needs. They don't replace the ones it still does.</li>
+      <li><strong>Disclosure.</strong> mindlink.dev is hosted on Cloudflare. I'm a paying customer with no other relationship to the company.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- gaps -->
+<section class="sec" id="gaps">
+  <div class="tag"><span>Unknowns<br>What this page can't tell you</span></div>
+  <div class="body">
+    <h2>What I looked for and didn't find</h2>
+    <p>A diagnosis is only as good as its readings. These are the ones I couldn't take.</p>
+    <ul class="gaps">
+      <li><strong>IT pay.</strong> State pay by IT classification, and how it compares with private-sector IT pay in Kentucky. The $60,723.84 average covers every kind of state job.</li>
+      <li><strong>Vacancies and retirements.</strong> State IT vacancy, turnover and retirement-eligibility numbers. They aren't in the Personnel Cabinet report I could read, and the FY 2024–25 report wouldn't load.</li>
+      <li><strong>The IT classification review.</strong> Whether the new IT job specifications took effect, and at what pay grades.</li>
+      <li><strong>AI audit capacity.</strong> Whether cabinets can now audit more than half of their AI systems, and what COT filed for the December 1, 2025 reporting deadline in KRS 42.731.</li>
+      <li><strong>The held grant.</strong> What happened to Kentucky's FFY 2025 cybersecurity award after late 2025.</li>
+      <li><strong>County IT staffing.</strong> I found no public dataset of who does IT in each of the 120 counties, so this page makes no county-level claims.</li>
+      <li><strong>Degree rules.</strong> Kentucky's current minimum qualifications for IT classifications. The Personnel Cabinet may have changed them administratively.</li>
+      <li><strong>Legacy modernization funding.</strong> The capital planning board's budget update shows no authorization for the $10 million request. That isn't the same as confirming it went unfunded.</li>
+    </ul>
+    <p>If you work in Kentucky government and can fill one of these in, I'd like to hear from you and will update the page.</p>
+  </div>
+</section>
+
+<!-- sources -->
+<section class="sec" id="sources">
+  <div class="tag"><span>Receipts<br>Method and sources</span></div>
+  <div class="body">
+    <h2>How this was made</h2>
+    <p>This is desk research from public documents. I started from an AI-drafted paper, then had a second AI system check each claim against its primary source. Claims that failed were removed. Three kinds of statement appear here: figures from a cited source, arithmetic on those figures (marked as mine), and analysis (marked as my read). The calculators are models with placeholder inputs and aren't evidence of anything.</p>
+    <p>Sources were checked on December 15 and 16, 2026. Government pages move, so each entry names the document as well as the link.</p>
+
+    <p class="sg">National</p>
+    <ol class="sources">
+      <li id="s1"><b>1</b>NASCIO, <a href="https://www.nascio.org/wp-content/uploads/2025/12/NASCIO-2026-State-Top-10-Priorities_a11y.pdf">State CIO Top 10 Priorities for 2026</a>, December 2025.</li>
+      <li id="s2"><b>2</b>NASCIO, <a href="https://www.nascio.org/resource/the-2026-nascio-state-cio-survey-the-state-cio-in-motion-priorities-pressures-and-progress/">The 2026 State CIO Survey: The State CIO in Motion</a>.</li>
+      <li id="s3"><b>3</b>Route Fifty, <a href="https://route-fifty.com/management/2026/09/meaning-modernization-continues-expand-cios/416344">"The meaning of modernization continues to expand for CIOs,"</a> September 30, 2026.</li>
+      <li id="s4"><b>4</b>Center for Digital Government, <a href="https://www.govtech.com/cdg/digital-states/center-for-digital-government-recognizes-top-performing-states-in-2026-digital-states-survey">2026 Digital States Survey results</a>, September 24, 2026.</li>
+    </ol>
+    <p class="sg">Kentucky technology policy</p>
+    <ol class="sources">
+      <li id="s5"><b>5</b>Legislative Research Commission, <a href="https://apps.legislature.ky.gov/lrc/publications/ResearchReports/RR491.pdf">Research Report 491: Executive Branch Use of Artificial Intelligence Technology</a>, adopted October 10, 2024.</li>
+      <li id="s6"><b>6</b>Kentucky General Assembly, <a href="https://apps.legislature.ky.gov/record/25rs/SB4.html">2025 Senate Bill 4</a>, signed March 24, 2025 (Acts ch. 66).</li>
+      <li id="s7"><b>7</b><a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55895">KRS 42.731</a>, duties of the Artificial Intelligence Governance Committee.</li>
+      <li id="s8"><b>8</b>Artificial Intelligence Task Force, <a href="https://apps.legislature.ky.gov/minutes/ai%20task%20force%202025/250626OK.PDF">minutes of June 26, 2025</a>.</li>
+      <li id="s9"><b>9</b>Commonwealth Office of Technology, <a href="https://technology.ky.gov/policies-and-procedures/PoliciesProcedures/CIO-126%20Artificial%20Intelligence%20Policy.pdf">CIO-126: Artificial Intelligence Policy</a>, effective October 6, 2025.</li>
+      <li id="s10"><b>10</b>Cabinet for Health and Family Services, <a href="https://www.chfs.ky.gov/agencies/os/oats/polstand/080101AIGen%20AI.pdf">Policy 080.101, AI/Gen AI</a>, version 1.0 effective January 8, 2024; version 1.3 dated March 9, 2026.</li>
+      <li id="s11"><b>11</b>Personnel Cabinet, <a href="https://extranet.personnel.ky.gov/Personnel%20Memos/2026-09.pdf">Memo 2026-09, Use of Artificial Intelligence in Human Resource Tasks</a>, May 19, 2026.</li>
+      <li id="s12"><b>12</b>Commonwealth Office of Technology, <a href="https://apps.legislature.ky.gov/CommitteeDocuments/9/35546/5C.%202026-2028%20COT%20IT%20Project%20Descriptions%20Handout.pdf">Capital IT Project Review 2026–2032, project recommendations</a>, June 11, 2025.</li>
+      <li id="s13"><b>13</b>Commonwealth Office of Technology, ENT-201: Enterprise Security Controls and Best Practices, version 5.26.10.30, October 30, 2026, from the <a href="https://technology.ky.gov/policies-and-procedures/Pages/policies.aspx">enterprise IT policies page</a>.</li>
+      <li id="s14"><b>14</b>Commonwealth Office of Technology, Total Cost of Ownership Form (COT-F036), effective January 14, 2015, from the <a href="https://technology.ky.gov/policies-and-procedures/Pages/forms.aspx">forms page</a>.</li>
+      <li id="s15"><b>15</b>Commonwealth Office of Technology, <a href="https://technology.ky.gov/CapitalIT/Documents/2026-2032%20CIO%20Capital%20IT%20Project%20Planning%20Report%20to%20CPAB.pdf">2026–2032 CIO Capital IT Project Planning Report to the Capital Planning Advisory Board</a>.</li>
+      <li id="s16"><b>16</b>Capital Planning Advisory Board, <a href="https://apps.legislature.ky.gov/CommitteeDocuments/9/45916/3A.%202026-2028%20Budget%20Update.pdf">2026–2032 Budget of the Commonwealth: Capital Projects Update</a> (information item).</li>
+      <li id="s17"><b>17</b>StateScoop, <a href="https://statescoop.com/kentucky-promotes-acting-cio-jim-barnhart/">"Kentucky promotes longtime deputy CIO Jim Barnhart,"</a> May 27, 2025.</li>
+    </ol>
+    <p class="sg">Money</p>
+    <ol class="sources">
+      <li id="s18"><b>18</b>Kentucky Office of Homeland Security, <a href="https://homelandsecurity.ky.gov/About/Annual%20Reports/2025%20KOHS%20Annual%20Report%20-%20Final.pdf">2025 Annual Report</a>, October 31, 2025.</li>
+      <li id="s19"><b>19</b>FEMA, <a href="https://www.fema.gov/fact-sheet/fiscal-year-2025-state-and-local-cybersecurity-grant-program-fact-sheet">Fiscal Year 2025 State and Local Cybersecurity Grant Program fact sheet</a>, July 28, 2025.</li>
+      <li id="s20"><b>20</b>CISA, <a href="https://www.cisa.gov/cybergrants/slcgp">State and Local Cybersecurity Grant Program</a> (FY 2023 funding announcement).</li>
+      <li id="s21"><b>21</b>Foundation for Defense of Democracies, <a href="https://www.fdd.org/analysis/2026/10/05/federal-grant-programs-third-lapse-endangers-state-cybersecurity/">"Federal Grant Program's Third Lapse Endangers State Cybersecurity,"</a> October 5, 2026.</li>
+    </ol>
+    <p class="sg">People and legacy systems</p>
+    <ol class="sources">
+      <li id="s22"><b>22</b>Kentucky Personnel Cabinet, <a href="https://personnel.ky.gov/Documents/Annual%20Reports/2023-2024%20Annual%20Report.pdf">FY 2023–24 Annual Report</a>.</li>
+      <li id="s23"><b>23</b>Louisville Public Media, <a href="https://lpm.org/news/2023-11-26/study-recommends-how-to-implement-73m-of-raises-for-kentucky-state-workers">"Study recommends how to implement $73M of raises for Kentucky state workers,"</a> November 26, 2023, reporting on the Personnel Cabinet's <a href="https://apps.legislature.ky.gov/AgencyReports/IJC/AR/PC/CCR/2023%2011%20Classification%20Compensation%20Report.pdf">Classification and Compensation Report</a> of November 1, 2023.</li>
+      <li id="s24"><b>24</b>Kentucky Transportation Cabinet, <a href="https://transportation.ky.gov/NewsRoom/KAVIS%20Migration.pdf">KAVIS migration news release</a>.</li>
+    </ol>
+    <p class="sg">Levers</p>
+    <ol class="sources">
+      <li id="s25"><b>25</b>Washington State Legislature, <a href="https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bill%20Reports/House/2216-S%20HBR%20FBR%2024.pdf">Final Bill Report, SHB 2216</a> (2024).</li>
+      <li id="s26"><b>26</b>Office of the Governor of Virginia, <a href="https://www.governor.virginia.gov/newsroom/news-releases/2023/may/name-1004029-en.html">"Governor Glenn Youngkin Announces Landmark Change in State Agency Hiring Practices,"</a> May 30, 2023.</li>
+      <li id="s27"><b>27</b>Kentucky General Assembly, <a href="https://apps.legislature.ky.gov/record/23RS/hb185.html">2023 House Bill 185</a>.</li>
+      <li id="s28"><b>28</b><a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57192">KRS 164.787</a>, Work Ready Kentucky Scholarship Program, as amended effective July 15, 2026.</li>
+      <li id="s29"><b>29</b>Kentucky Department of Education, <a href="https://www.education.ky.gov/CTE/cter/Documents/26-27_CTE_POS.pdf">2026–2027 Kentucky Programs of Study Directory</a>.</li>
+      <li id="s30"><b>30</b>University of Louisville, <a href="https://news.louisville.edu/news/uofl-awarded-grant-expand-training-cybersecurity-specialists">"UofL awarded grant to expand training for cybersecurity specialists,"</a> October 3, 2024.</li>
+    </ol>
+    <p class="sg">Architecture and platforms</p>
+    <ol class="sources">
+      <li id="s31"><b>31</b>Cloudflare, <a href="https://developers.cloudflare.com/reference-architecture/diagrams/ai/ai-composable/">Composable AI architecture</a>, reference architecture.</li>
+      <li id="s32"><b>32</b>Cloudflare, <a href="https://www.cloudflare.com/press/press-releases/2026/cloudflare-achieves-fedramp-high-authorization-to-secure-and-accelerate-the-u-s-governments-critical-missions/">"Cloudflare Achieves FedRAMP High Authorization,"</a> press release, August 2026.</li>
+      <li id="s33"><b>33</b>GovRAMP, <a href="https://govramp.org/participating-governments/">Participating Government Organizations</a>.</li>
+      <li id="s34"><b>34</b>NIST, <a href="https://csrc.nist.gov/pubs/sp/800/207/final">SP 800-207, Zero Trust Architecture</a>.</li>
+      <li id="s35"><b>35</b>NIST, <a href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework</a>.</li>
+      <li id="s36"><b>36</b>Cloudflare, <a href="https://github.com/cloudflare/cloudflare-os">cloudflare/cloudflare-os</a>, README, commit 57040a4.</li>
+      <li id="s37"><b>37</b>Cloudflare, <a href="https://developers.cloudflare.com/use-cases/web-apps/">Web sites and web apps</a>, use-case guide.</li>
+      <li id="s38"><b>38</b>Cloudflare, <a href="https://github.com/cloudflare/cloudflare-os/blob/57040a450a469cec49d0f3c614c6347a6785796b/REVIEW.md">cloudflare-os REVIEW.md</a>, commit 57040a4.</li>
+    </ol>
+  </div>
+</section>
+
+<p class="foot">Charts and calculators on this page run in your browser and send nothing anywhere.</p>
+<noscript><p class="foot">The charts on this page need JavaScript. Every figure they show is also stated in the text and sources.</p></noscript>
+<div id="tip" role="status" aria-live="polite"></div>
+    </div>
+  </article>
+
+  <style is:global>
+.kyw{--surface:#050505;--ink:#e0e0e0;--ink2:rgba(224,224,224,.6);--line:#1f1f1f;--axis:#333;--s1:#0aac23;--s2:#338ced;--s3:#d28e05;--s4:#9887ef;--ky:#d28e05;--mute:#1c1c1c}
+.kyw a{color:#00ff41;text-decoration:none;transition:color .2s}
+.kyw a:hover{color:#ffb000}
+.kyw h2{font:600 1.25rem/1.35 'Fira Code',monospace;color:#e0e0e0;margin:0 0 1rem;max-width:36ch}
+.kyw h3{font:600 .95rem/1.4 'Fira Code',monospace;color:#e0e0e0;margin:0 0 .5rem}
+.kyw p{margin:0 0 1rem;max-width:68ch;color:rgba(224,224,224,.85);line-height:1.75}
+.kyw strong,.kyw b{color:#e0e0e0;font-weight:600}
+.kyw ul,.kyw ol{max-width:68ch;color:rgba(224,224,224,.85)}
+.kyw .r{font-family:'Fira Code',monospace;font-size:.66em;vertical-align:.5em;line-height:0;font-weight:500;padding:0 .1em;color:rgba(0,255,65,.85)}
+.kyw .r::before{content:"["}
+.kyw .r::after{content:"]"}
+.kyw .btn{font:500 .75rem/1 'Fira Code',monospace;color:#e0e0e0;background:transparent;border:1px solid #333;border-radius:.25rem;padding:.55rem .75rem;cursor:pointer;transition:color .2s,border-color .2s,background-color .2s}
+.kyw .btn:hover{color:#00ff41;border-color:rgba(0,255,65,.5)}
+.kyw .btn[aria-pressed="true"]{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.5)}
+.kyw .deck{font-size:1.125rem;line-height:1.7;max-width:60ch;margin:0 0 1rem;color:rgba(224,224,224,.8)}
+.kyw .by{font:400 .75rem/1.7 'Fira Code',monospace;color:rgba(224,224,224,.6);border-left:2px solid #333;padding-left:.75rem;max-width:80ch}
+.kyw .intake{margin-top:2.5rem}
+.kyw .intake table{width:100%;border-collapse:collapse}
+.kyw .intake caption{text-align:left;font:600 .75rem/1.3 'Fira Code',monospace;color:#00ff41;letter-spacing:.06em;text-transform:uppercase;padding:0 0 .75rem}
+.kyw .intake th,.kyw .intake td{text-align:left;vertical-align:top;padding:.8rem 1rem .8rem 0;border-top:1px solid #333;color:rgba(224,224,224,.85)}
+.kyw .intake thead th{font:500 .7rem/1.3 'Fira Code',monospace;color:rgba(224,224,224,.5);border-top:0;padding-top:0}
+.kyw .intake tbody th{font:600 .82rem/1.5 'Fira Code',monospace;color:#e0e0e0;width:24%}
+.kyw .intake td:last-child{width:5rem;white-space:nowrap;padding-right:0}
+.kyw .intake .big{font-weight:600;color:#e0e0e0}
+@media (max-width:640px){.kyw .intake thead{position:absolute;left:-9999px}
+.kyw .intake tr{display:block;border-top:1px solid #333;padding:.75rem 0}
+.kyw .intake th,.kyw .intake td{display:block;width:auto!important;border:0;padding:.1rem 0}
+}
+.kyw .sec{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:0 2.5rem;padding:3rem 0;border-top:1px solid #333;margin-top:3rem;scroll-margin-top:5rem}
+.kyw .sec>.tag{font:600 .72rem/1.5 'Fira Code',monospace;color:#00ff41;letter-spacing:.06em;text-transform:uppercase;padding-top:.3rem}
+.kyw .sec>.tag span{position:sticky;top:5.5rem;display:block}
+.kyw .sec>.body>*+h3{margin-top:2rem}
+@media (max-width:860px){.kyw .sec{grid-template-columns:minmax(0,1fr);padding:2.25rem 0;margin-top:2.25rem}
+.kyw .sec>.tag{padding:0 0 .6rem}
+}
+.kyw .sec+.sec{margin-top:0}
+.kyw .lede{font-size:1.125rem;line-height:1.7;color:rgba(224,224,224,.9)}
+.kyw .fig{border:1px solid #333;border-radius:.5rem;padding:1.5rem;margin:1.5rem 0}
+.kyw .fig>h3{margin-bottom:.9rem}
+.kyw .fig>h3+.sub{margin-top:-.6rem}
+.kyw .fig .sub{color:rgba(224,224,224,.6);font-size:.875rem;line-height:1.6;margin:0 0 1rem;max-width:70ch}
+.kyw .fig .src{font:400 .7rem/1.7 'Fira Code',monospace;color:rgba(224,224,224,.5);margin:1rem 0 0;max-width:none}
+.kyw .fig details{margin-top:.9rem;font-size:.85rem}
+.kyw .fig summary{cursor:pointer;font:400 .72rem/1.4 'Fira Code',monospace;color:rgba(224,224,224,.6);width:max-content}
+.kyw .fig summary:hover{color:#00ff41}
+.kyw .fig details table{border-collapse:collapse;margin-top:.6rem;width:100%;font-variant-numeric:tabular-nums}
+.kyw .fig details th,.kyw .fig details td{text-align:left;padding:.35rem .9rem .35rem 0;border-top:1px solid #333;vertical-align:top;color:rgba(224,224,224,.85)}
+.kyw .fig details th{font:500 .7rem/1.4 'Fira Code',monospace;color:rgba(224,224,224,.6)}
+.kyw .fig details td.n,.kyw .fig details th.n{text-align:right}
+.kyw .legend{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font:400 .72rem/1.5 'Fira Code',monospace;color:rgba(224,224,224,.7);margin:0 0 .9rem;padding:0;list-style:none;max-width:none}
+.kyw .legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.45rem;vertical-align:-.05em}
+.kyw .controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.kyw .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem}
+@media (max-width:640px){.kyw .cols{grid-template-columns:minmax(0,1fr)}
+}
+.kyw .rank{margin:.4rem 0 0;padding-left:1.7rem;font-size:.92rem;list-style:decimal;color:rgba(224,224,224,.6)}
+.kyw .rank li{padding:.16rem 0}
+.kyw .rank li.on{font-weight:600;color:#e0e0e0}
+.kyw .rows{display:grid;gap:.6rem}
+.kyw .row{display:grid;grid-template-columns:minmax(9rem,17rem) 1fr 3.4rem;gap:.75rem;align-items:center;font-size:.9rem;color:rgba(224,224,224,.85)}
+.kyw .row .track{height:12px;position:relative}
+.kyw .row .fill{position:absolute;left:0;top:0;bottom:0;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
+.kyw .row .v{font:600 .8rem/1 'Fira Code',monospace;color:#e0e0e0;font-variant-numeric:tabular-nums;text-align:right}
+.kyw .grp{font:500 .72rem/1.4 'Fira Code',monospace;color:rgba(224,224,224,.6);margin:.9rem 0 .2rem}
+.kyw .grp:first-child{margin-top:0}
+@media (max-width:560px){.kyw .row{grid-template-columns:1fr 3.4rem}
+.kyw .row .lab{grid-column:1/-1}
+}
+.kyw .db .track{height:14px;position:relative;border-bottom:1px solid #262626}
+.kyw .db .seg{position:absolute;top:6px;height:2px;background:var(--s1)}
+.kyw .db .dot{position:absolute;top:1px;width:12px;height:12px;border-radius:50%;margin-left:-6px;background:var(--s1);box-shadow:0 0 0 2px var(--surface)}
+.kyw .db .dot.old{background:var(--surface);box-shadow:inset 0 0 0 2px var(--s1),0 0 0 2px var(--surface)}
+.kyw .db .v{white-space:nowrap}
+.kyw .db .row{grid-template-columns:minmax(9rem,17rem) 1fr 7rem}
+@media (max-width:560px){.kyw .db .row{grid-template-columns:1fr 7rem}
+}
+.kyw .grades{display:grid;gap:6px}
+.kyw .grow{display:grid;grid-template-columns:2.4rem 1fr 2rem;gap:.75rem;align-items:center}
+.kyw .grow .g{font:700 1rem/1 'Fira Code',monospace;color:#e0e0e0}
+.kyw .grow .cells{display:flex;flex-wrap:wrap;gap:2px}
+.kyw .cell{width:2.15rem;height:1.75rem;display:grid;place-items:center;font:500 .68rem/1 'Fira Code',monospace;border-radius:3px;background:var(--mute);color:rgba(224,224,224,.8);cursor:default}
+.kyw .cell.ky{background:var(--ky);color:#050505;font-weight:700}
+.kyw .grades.nb .cell.nbr{background:var(--s2);color:#050505;font-weight:600}
+.kyw .grow .c{font:400 .75rem/1 'Fira Code',monospace;color:rgba(224,224,224,.5);text-align:right}
+.kyw .tl{list-style:none;margin:0;padding:0;max-width:none;position:relative}
+.kyw .tl::before{content:"";position:absolute;left:5px;top:.6rem;bottom:.6rem;width:1px;background:#333}
+.kyw .tl li{position:relative;padding:0 0 1.2rem 1.75rem}
+.kyw .tl li::before{content:"";position:absolute;left:0;top:.42rem;width:11px;height:11px;border-radius:50%;background:#00ff41;box-shadow:0 0 0 2px var(--surface)}
+.kyw .tl li.due::before{background:var(--surface);box-shadow:inset 0 0 0 2px #ffb000,0 0 0 2px var(--surface)}
+.kyw .tl li[hidden]{display:none}
+.kyw .tl .when{font:600 .8rem/1.4 'Fira Code',monospace;color:#e0e0e0;margin-right:.6rem}
+.kyw .tl .who{font:400 .62rem/1 'Fira Code',monospace;color:rgba(224,224,224,.5);border:1px solid #333;border-radius:.25rem;padding:.15rem .5rem;white-space:nowrap}
+.kyw .tl .what{display:block;margin-top:.25rem;max-width:66ch;line-height:1.7;color:rgba(224,224,224,.85)}
+.kyw .chart svg{display:block;width:100%;height:auto;overflow:visible}
+.kyw .chart text{font-family:'Fira Code',monospace;fill:rgba(224,224,224,.6);font-size:11px}
+.kyw .chart .val{fill:#e0e0e0;font-weight:600;font-size:11.5px}
+.kyw .chart .grid{stroke:#1f1f1f;stroke-width:1}
+.kyw .chart .base{stroke:#333;stroke-width:1}
+.kyw .chart rect.hit{fill:transparent}
+.kyw .chart g.bar:focus-visible{outline:2px solid #00ff41;outline-offset:2px}
+.kyw .segbar{display:flex;gap:2px;height:44px;margin:.25rem 0 .9rem}
+.kyw .segbar div{display:grid;place-items:center;color:#050505;font:600 .75rem/1 'Fira Code',monospace;min-width:3px;overflow:hidden;white-space:nowrap}
+.kyw .segbar div:first-child{border-radius:4px 0 0 4px}
+.kyw .segbar div:last-child{border-radius:0 4px 4px 0}
+.kyw .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.25rem 2rem;margin:1.5rem 0}
+.kyw .stat b{display:block;font:700 1.75rem/1.1 'Fira Code',monospace;color:#e0e0e0}
+.kyw .stat span{display:block;color:rgba(224,224,224,.6);font-size:.85rem;line-height:1.6;margin-top:.35rem;max-width:26ch}
+.kyw .meter{height:12px;background:var(--mute);border-radius:4px;overflow:hidden;margin:.6rem 0 .5rem}
+.kyw .meter i{display:block;height:100%;background:var(--s1);border-right:2px solid var(--surface)}
+.kyw .tbl{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.92rem}
+.kyw .tbl th,.kyw .tbl td{text-align:left;vertical-align:top;padding:.8rem 1rem .8rem 0;border-top:1px solid #333;color:rgba(224,224,224,.85);line-height:1.7}
+.kyw .tbl thead th{font:500 .7rem/1.3 'Fira Code',monospace;color:rgba(224,224,224,.5);border-top:0}
+.kyw .tbl tbody th{font:600 .8rem/1.5 'Fira Code',monospace;color:#e0e0e0;width:22%}
+@media (max-width:640px){.kyw .tbl thead{position:absolute;left:-9999px}
+.kyw .tbl tr{display:block;border-top:1px solid #333;padding:.6rem 0}
+.kyw .tbl th,.kyw .tbl td{display:block;width:auto!important;border:0;padding:.12rem 0}
+}
+.kyw .calc{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:1.5rem 2.25rem}
+@media (max-width:760px){.kyw .calc{grid-template-columns:minmax(0,1fr)}
+}
+.kyw .field{display:block;margin:0 0 .95rem}
+.kyw .field span{display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.3rem;font:400 .72rem/1.4 'Fira Code',monospace;color:rgba(224,224,224,.6)}
+.kyw .field output{color:#00ff41;font-weight:600}
+.kyw .field input[type=range]{width:100%;min-width:0;accent-color:#00ff41}
+.kyw .field input[type=number]{width:100%;min-width:0;font:500 .85rem 'Fira Code',monospace;color:#e0e0e0;background:#0a0a0a;border:1px solid #333;border-radius:.25rem;padding:.5rem .6rem}
+.kyw .field input[type=number]:focus{outline:2px solid #00ff41;outline-offset:1px}
+.kyw .out b{font:700 2rem/1.1 'Fira Code',monospace;display:block;color:#00ff41}
+.kyw .out .cap{font:400 .72rem/1.5 'Fira Code',monospace;color:rgba(224,224,224,.6);margin:.3rem 0 1rem;max-width:52ch}
+.kyw .out p{font-size:.92rem}
+.kyw .counties{display:flex;flex-wrap:wrap;gap:9px 11px;margin:.5rem 0 .9rem}
+.kyw .pool{display:grid;grid-template-columns:repeat(5,9px);gap:2px}
+.kyw .pool i{width:9px;height:9px;background:var(--s1);border-radius:1.5px}
+.kyw .note{font:400 .7rem/1.7 'Fira Code',monospace;color:rgba(224,224,224,.55);border-left:2px solid #333;padding-left:.75rem;margin:1.1rem 0 0;max-width:80ch}
+.kyw .vs{display:grid;gap:.5rem;margin:.25rem 0 1rem}
+.kyw .vs .row{grid-template-columns:5.5rem minmax(0,1fr) 5.5rem}
+.kyw .vs .row .lab{grid-column:auto}
+.kyw .ex{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.25rem 2rem}
+@media (max-width:760px){.kyw .ex{grid-template-columns:minmax(0,1fr)}
+}
+.kyw .ex [role=tablist]{display:grid;gap:4px;align-content:start}
+.kyw .ex [role=tab]{text-align:left;font:500 .78rem/1.3 'Fira Code',monospace;color:#e0e0e0;background:transparent;border:1px solid #333;border-left:3px solid #333;border-radius:.25rem;padding:.6rem .7rem;cursor:pointer;transition:color .2s,border-color .2s}
+.kyw .ex [role=tab]:hover{color:#00ff41}
+.kyw .ex [role=tab] small{display:block;font-weight:400;color:rgba(224,224,224,.5);font-size:.66rem;margin-top:.2rem}
+.kyw .ex [role=tab][aria-selected=true]{color:#00ff41;background:rgba(0,255,65,.06);border-color:rgba(0,255,65,.4);border-left-color:#00ff41}
+.kyw .ex [role=tabpanel] dl{margin:0;display:grid;gap:1rem}
+.kyw .ex dt{font:500 .68rem/1.4 'Fira Code',monospace;color:rgba(0,255,65,.8);letter-spacing:.04em;text-transform:uppercase}
+.kyw .ex dd{margin:.2rem 0 0;max-width:60ch;line-height:1.7;color:rgba(224,224,224,.85);font-size:.95rem}
+.kyw .ex [role=tabpanel] h4{font:600 1.05rem/1.35 'Fira Code',monospace;color:#e0e0e0;margin:0 0 1rem}
+.kyw .gaps{padding-left:1.3rem;list-style:disc}
+.kyw .gaps li{margin:.5rem 0;line-height:1.7}
+.kyw .sources{font-size:.85rem;padding-left:0;list-style:none;max-width:none}
+.kyw .sources li{padding:.5rem 0 .5rem 2.6rem;position:relative;border-top:1px solid #262626;overflow-wrap:anywhere;scroll-margin-top:5.5rem;color:rgba(224,224,224,.8);line-height:1.6}
+.kyw .sources li b{position:absolute;left:0;font:500 .72rem/1.9 'Fira Code',monospace;color:rgba(224,224,224,.5)}
+.kyw .sources li:target{background:rgba(0,255,65,.06)}
+.kyw .sg{font:600 .72rem/1.3 'Fira Code',monospace;color:#00ff41;letter-spacing:.06em;text-transform:uppercase;margin:2rem 0 .6rem}
+.kyw .foot{font:400 .7rem/1.7 'Fira Code',monospace;color:rgba(224,224,224,.45);margin-top:2.5rem;max-width:80ch}
+.kyw #tip{position:fixed;z-index:60;pointer-events:none;background:#0a0a0a;border:1px solid #333;color:#e0e0e0;font:400 .7rem/1.6 'Fira Code',monospace;padding:.55rem .7rem;border-radius:.375rem;max-width:19rem;opacity:0;transition:opacity .08s;box-shadow:0 0 24px rgba(0,255,65,.08)}
+.kyw #tip.on{opacity:1}
+.kyw #tip b{font-weight:600;color:#00ff41}
+.kyw [hidden]{display:none!important}
+.kyw .tilemap{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;max-width:33rem;margin:.25rem 0 .5rem}
+.kyw .tile{aspect-ratio:1;display:grid;place-items:center;align-content:center;border-radius:3px;font:600 .68rem/1.2 'Fira Code',monospace;text-align:center;cursor:default}
+.kyw .tile small{display:block;font-weight:400;font-size:.58rem;opacity:.85}
+.kyw .g0{background:#7dee8f;color:#050505}
+.kyw .g1{background:#45d95f;color:#050505}
+.kyw .g2{background:#1fc043;color:#050505}
+.kyw .g3{background:#12a236;color:#050505}
+.kyw .g4{background:#0f842d;color:#fff}
+.kyw .g5{background:#0d6825;color:#fff}
+.kyw .g6{background:#0c501e;color:#fff}
+.kyw .tile.ky{box-shadow:inset 0 0 0 2px #050505,inset 0 0 0 4px #ffb000}
+.kyw .tilemap.nb .tile.nbr{box-shadow:inset 0 0 0 2px #050505,inset 0 0 0 4px #6aabf1}
+.kyw .legend i.ring{background:transparent;outline:2px solid #ffb000;outline-offset:-2px}
+.kyw .legend i.ring.nbr{outline-color:#6aabf1}
+@media (max-width:560px){.kyw .tile{font-size:.56rem}
+.kyw .tile small{display:none}
+}
+  </style>
+
+  <script is:inline>
+
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var el=function(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="class")e.className=attrs[k];else e.setAttribute(k,attrs[k])}if(html!=null)e.innerHTML=html;return e};
+var usd=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+var ref=function(n){return '<a class="r" href="#s'+n+'">'+n+'</a>'};
+
+/* tooltip */
+var tip=$("#tip");
+function showTip(target,html){tip.innerHTML=html;tip.classList.add("on");var r=target.getBoundingClientRect(),t=tip.getBoundingClientRect();
+  var x=Math.min(Math.max(8,r.left+r.width/2-t.width/2),window.innerWidth-t.width-8);var y=r.top-t.height-8;if(y<8)y=r.bottom+8;tip.style.left=x+"px";tip.style.top=y+"px"}
+function hideTip(){tip.classList.remove("on")}
+function tipOn(node,html,noTab){if(!noTab)node.setAttribute("tabindex","0");
+  node.addEventListener("mouseenter",function(){showTip(node,html)});node.addEventListener("focus",function(){showTip(node,html)});
+  node.addEventListener("mouseleave",hideTip);node.addEventListener("blur",hideTip)}
+window.addEventListener("scroll",hideTip,{passive:true});
+
+/* 1. priorities */
+var A=[["Artificial intelligence, generative AI, agentic AI, machine learning",1],["Cybersecurity and risk management",1],["Budget, cost control, fiscal management",0],["Modernization",1],["Digital government and digital services",0],["Accessibility",0],["Identity and access management",1],["Data management and analytics",0],["Consolidation and optimization",0],["Cloud services",1]];
+var B=[["Artificial intelligence",1],["Application modernization and renovation",1],["Cloud solutions",1],["Identity and access management",1],["Software as a service",0],["Security enhancement tools",0],["Enterprise resource planning",0],["Data management",0],["Data analytics",0],["Networking",0]];
+[["#rankA",A],["#rankB",B]].forEach(function(p){p[1].forEach(function(x){$(p[0]).appendChild(el("li",x[1]?{class:"on"}:null,x[0]))})});
+
+/* survey */
+var D=[["Enterprise AI policies and procedures",76,98],["An AI governance framework",65,78],["Contract terms for generative AI",41,61]];
+D.forEach(function(d){var row=el("div",{class:"row"});
+  row.appendChild(el("div",{class:"lab"},d[0]));
+  var tr=el("div",{class:"track"});
+  tr.appendChild(el("i",{class:"seg",style:"left:"+d[1]+"%;width:"+(d[2]-d[1])+"%"}));
+  tr.appendChild(el("i",{class:"dot old",style:"left:"+d[1]+"%"}));tr.appendChild(el("i",{class:"dot",style:"left:"+d[2]+"%"}));
+  row.appendChild(tr);row.appendChild(el("div",{class:"v"},d[1]+"% to "+d[2]+"%"));
+  tipOn(row,"<b>"+d[0]+"</b><br>2025: "+d[1]+"% of state CIOs<br>2026: "+d[2]+"%");$("#dumb").appendChild(row)});
+var S=[["Lack adequate funding and budget",66,"Barrier, reported by Route Fifty"],["Lack of trust in shared digital solutions",32,"Barrier"],["Workforce skills among top three barriers to digital services",28,"Barrier"],["Plan to expand public cloud",73,"Plan, next two to three years"],["Plan to adopt a hybrid model",55,"Plan, next two to three years"],["Plan to downsize or right-size the primary data center",43,"Plan, next two to three years"]];
+S.forEach(function(s){var row=el("div",{class:"row"});row.appendChild(el("div",{class:"lab"},s[0]));
+  var tr=el("div",{class:"track"});tr.appendChild(el("i",{class:"fill",style:"width:"+s[1]+"%"}));row.appendChild(tr);row.appendChild(el("div",{class:"v"},s[1]+"%"));
+  tipOn(row,"<b>"+s[1]+"%</b> of state CIOs<br>"+s[0]+"<br>"+s[2]);$("#bars").appendChild(row)});
+$("#surveyTable").innerHTML="<tr><th>Measure</th><th class=n>2025</th><th class=n>2026</th></tr>"+D.map(function(d){return "<tr><td>"+d[0]+"</td><td class=n>"+d[1]+"%</td><td class=n>"+d[2]+"%</td></tr>"}).join("")+S.map(function(s){return "<tr><td>"+s[0]+"</td><td class=n></td><td class=n>"+s[1]+"%</td></tr>"}).join("");
+
+/* 2. grades */
+var G=[["A",["CT Connecticut","GA Georgia","HI Hawaii","IA Iowa","MI Michigan","MS Mississippi","MO Missouri","NV Nevada","OH Ohio","TX Texas","UT Utah"]],
+["A−",["AZ Arizona","CA California","DE Delaware","FL Florida","ID Idaho","IL Illinois","IN Indiana","MA Massachusetts","MN Minnesota","NH New Hampshire","TN Tennessee","WA Washington","WI Wisconsin"]],
+["B+",["AR Arkansas","LA Louisiana","MT Montana","NC North Carolina","PA Pennsylvania","SC South Carolina","VA Virginia"]],
+["B",["AL Alabama","CO Colorado","KS Kansas","ME Maine","MD Maryland","NJ New Jersey","NY New York","ND North Dakota","OR Oregon","RI Rhode Island","VT Vermont","WY Wyoming"]],
+["B−",["KY Kentucky","NE Nebraska","SD South Dakota","WV West Virginia"]],
+["C+",["AK Alaska","OK Oklahoma"]],["C",["NM New Mexico"]]];
+var NB={IL:1,IN:1,OH:1,WV:1,VA:1,TN:1,MO:1};
+var gt="<tr><th>Grade</th><th class=n>States</th><th>Which</th></tr>";
+G.forEach(function(g){var row=el("div",{class:"grow"});row.appendChild(el("div",{class:"g"},g[0]));var cells=el("div",{class:"cells"});
+  g[1].forEach(function(s){var ab=s.slice(0,2),name=s.slice(3);var c=el("span",{class:"cell"+(ab==="KY"?" ky":"")+(NB[ab]?" nbr":""),"aria-label":name+", grade "+g[0]},ab);
+    tipOn(c,"<b>"+name+"</b><br>Grade "+g[0]+(NB[ab]?"<br>Borders Kentucky":""),true);cells.appendChild(c)});
+  row.appendChild(cells);row.appendChild(el("div",{class:"c"},String(g[1].length)));$("#grades").appendChild(row);
+  gt+="<tr><td>"+g[0]+"</td><td class=n>"+g[1].length+"</td><td>"+g[1].map(function(s){return s.slice(3)}).join(", ")+"</td></tr>"});
+$("#gradeTable").innerHTML=gt;
+var POS={AK:[0,0],ME:[10,0],WI:[5,1],VT:[9,1],NH:[10,1],WA:[0,2],ID:[1,2],MT:[2,2],ND:[3,2],MN:[4,2],IL:[5,2],MI:[6,2],NY:[8,2],MA:[9,2],OR:[0,3],NV:[1,3],WY:[2,3],SD:[3,3],IA:[4,3],IN:[5,3],OH:[6,3],PA:[7,3],NJ:[8,3],CT:[9,3],RI:[10,3],CA:[0,4],UT:[1,4],CO:[2,4],NE:[3,4],MO:[4,4],KY:[5,4],WV:[6,4],VA:[7,4],MD:[8,4],DE:[9,4],AZ:[1,5],NM:[2,5],KS:[3,5],AR:[4,5],TN:[5,5],NC:[6,5],SC:[7,5],OK:[3,6],LA:[4,6],MS:[5,6],AL:[6,6],GA:[7,6],HI:[0,7],TX:[3,7],FL:[8,7]};
+G.forEach(function(g,gi){g[1].forEach(function(s){var ab=s.slice(0,2),name=s.slice(3),p=POS[ab];
+    var t=el("span",{class:"tile g"+gi+(ab==="KY"?" ky":"")+(NB[ab]?" nbr":""),style:"grid-column:"+(p[0]+1)+";grid-row:"+(p[1]+1),"aria-label":name+", grade "+g[0]},ab+"<small>"+g[0]+"</small>");
+    tipOn(t,"<b>"+name+"</b><br>Grade "+g[0]+(NB[ab]?"<br>Borders Kentucky":""),true);$("#tilemap").appendChild(t)});
+  $("#mapLegend").appendChild(el("li",null,'<i class="g'+gi+'"></i>'+g[0]))});
+$("#mapLegend").appendChild(el("li",null,'<i class="ring ky"></i>Kentucky'));
+var nb2=el("li",null,'<i class="ring nbr"></i>Bordering states');nb2.hidden=true;$("#mapLegend").appendChild(nb2);
+function setView(map){$("#grades").hidden=map;$("#tilemap").hidden=!map;$("#gradeLegend").hidden=map;$("#mapLegend").hidden=!map;
+  $("#viewGrade").setAttribute("aria-pressed",!map);$("#viewMap").setAttribute("aria-pressed",map);
+  $("#gradeSub").textContent=map?"States in rough geographic position. Brighter green is a higher grade. Kentucky is outlined in gold.":"One square per state, grouped by grade. Kentucky is gold."}
+$("#viewGrade").addEventListener("click",function(){setView(false)});$("#viewMap").addEventListener("click",function(){setView(true)});
+$("#nbBtn").addEventListener("click",function(){var on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);$("#grades").classList.toggle("nb",on);$("#tilemap").classList.toggle("nb",on);$("#nbLegend").hidden=!on;nb2.hidden=!on});
+
+/* 3. timeline */
+var T=[["2024-01-08","Jan 8, 2024","CHFS","The Cabinet for Health and Family Services adopts its own AI policy. Ten months later, legislative staff find it is the only cabinet with one.",[10,5],0],
+["2024-10-10","Oct 10, 2024","Legislature","Legislative oversight staff report 38 AI systems in seven cabinets. Cabinets can audit half. COT has no statewide AI policy. The report recommends COT write regulations, a risk method aligned with the NIST AI Risk Management Framework, and an annual inventory.",[5,35],0],
+["2025-03-24","Mar 24, 2025","Legislature","Senate Bill 4 is signed. It directs COT to set AI policy standards, creates an AI Governance Committee, and requires a registry of generative and high-risk AI systems plus annual reports.",[6,7],0],
+["2025-05-22","May 2025","COT","Jim Barnhart, deputy CIO since 2008, is named state chief information officer.",[17],0],
+["2025-06-11","Jun 11, 2025","COT","COT presents its capital IT recommendations. The CIO ranks an application and AI inventory system fourth of sixteen, up from the scoring committee's eleventh.",[12,15],0],
+["2025-06-26","Jun 26, 2025","COT","COT tells the legislature's AI Task Force that the governance committee exists and will first meet in July.",[8],0],
+["2025-10-06","Oct 6, 2025","COT","Statewide policy CIO-126 takes effect. State agencies may not use high-risk AI systems. No consequential decision without human review. AI use must be disclosed, and staff must be trained.",[9],0],
+["2025-12-01","Dec 1, 2025","COT","Statutory deadline for COT's implementing regulations and first annual AI report. I haven't confirmed what was filed.",[7],1],
+["2026-03-09","Mar 9, 2026","CHFS","CHFS revises its AI policy to version 1.3.",[10],0],
+["2026-04-15","2026 session","Legislature","The enacted 2026–28 budget authorizes $6 million for COT's application and AI inventory system.",[16],0],
+["2026-05-19","May 19, 2026","Personnel","The Personnel Cabinet tells agencies that any use of AI in human resources work must comply with CIO-126.",[11],0]];
+var actors=["All","Legislature","COT","CHFS","Personnel"],cur="All";
+T.forEach(function(t){var li=el("li",{"data-who":t[2],class:t[5]?"due":""});
+  li.innerHTML='<span class="when">'+t[1]+'</span><span class="who">'+t[2]+'</span><span class="what">'+t[3]+t[4].map(ref).join("")+'</span>';$("#tl").appendChild(li)});
+actors.forEach(function(a){var b=el("button",{class:"btn",type:"button","aria-pressed":a===cur},a==="All"?"All actors":a);
+  b.addEventListener("click",function(){cur=a;[].forEach.call($("#tlFilters").children,function(x){x.setAttribute("aria-pressed",x===b)});
+    [].forEach.call($("#tl").children,function(li){li.hidden=!(a==="All"||li.getAttribute("data-who")===a)})});$("#tlFilters").appendChild(b)});
+
+/* 4. SLCGP */
+var Y=[["FFY 2022",3685555,0,""],["FFY 2023",7413939,0,""],["FFY 2024",5564421,2384752,""],["FFY 2025",1820332,1213555,"On hold"]];
+(function(){var W=640,H=300,L=44,R=10,Tp=26,Bt=34,pw=W-L-R,ph=H-Tp-Bt,max=8e6,bw=78,step=pw/Y.length;
+  var y=function(v){return Tp+ph-(v/max)*ph};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Stacked columns of Kentucky cybersecurity grant awards and required cost share for federal fiscal years 2022 to 2025">';
+  [0,2,4,6,8].forEach(function(m){s+='<line class="'+(m?"grid":"base")+'" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(m*1e6)+'" y2="'+y(m*1e6)+'"/><text x="'+(L-8)+'" y="'+(y(m*1e6)+4)+'" text-anchor="end">$'+m+'M</text>'});
+  Y.forEach(function(d,i){var x=L+step*i+(step-bw)/2,a=y(d[1]),h1=y(0)-a,tot=d[1]+d[2],top=y(tot);
+    s+='<g class="bar" data-i="'+i+'">';
+    if(d[2]){var h2=a-top-2;
+      s+='<path fill="var(--s1)" d="M'+x+' '+y(0)+'V'+a+'H'+(x+bw)+'V'+y(0)+'Z"/>';
+      s+='<path fill="var(--s2)" d="M'+x+' '+(a-2)+'V'+(top+4)+'a4 4 0 0 1 4 -4H'+(x+bw-4)+'a4 4 0 0 1 4 4V'+(a-2)+'Z"/>'}
+    else{s+='<path fill="var(--s1)" d="M'+x+' '+y(0)+'V'+(a+4)+'a4 4 0 0 1 4 -4H'+(x+bw-4)+'a4 4 0 0 1 4 4V'+y(0)+'Z"/>'}
+    s+='<text class="val" x="'+(x+bw/2)+'" y="'+(top-7)+'" text-anchor="middle">$'+(d[1]/1e6).toFixed(2)+'M'+(d[2]?' + $'+(d[2]/1e6).toFixed(2)+'M':'')+'</text>';
+    if(d[3])s+='<text x="'+(x+bw/2)+'" y="'+(top-22)+'" text-anchor="middle" style="font-weight:650;fill:var(--ink)">'+d[3]+'</text>';
+    s+='<text x="'+(x+bw/2)+'" y="'+(H-12)+'" text-anchor="middle">'+d[0]+'</text>';
+    s+='<rect class="hit" x="'+(L+step*i)+'" y="'+Tp+'" width="'+step+'" height="'+ph+'"/></g>'});
+  s+='</svg>';$("#slcgp").innerHTML=s;
+  [].forEach.call(document.querySelectorAll("#slcgp g.bar"),function(g){var d=Y[+g.getAttribute("data-i")];
+    var pct=d[2]?Math.round(d[2]/(d[1]+d[2])*100):0;
+    tipOn(g,"<b>"+d[0]+"</b>"+(d[3]?" ("+d[3].toLowerCase()+")":"")+"<br>Federal award: "+usd(d[1])+(d[2]?"<br>Required cost share: "+usd(d[2])+" ("+pct+"% of project cost)":"<br>No cost share listed in the report"))});
+  $("#slcgpTable").innerHTML="<tr><th>Year</th><th class=n>Federal award</th><th class=n>Required cost share</th><th>Status</th></tr>"+Y.map(function(d){return "<tr><td>"+d[0]+"</td><td class=n>"+usd(d[1])+"</td><td class=n>"+(d[2]?usd(d[2]):"None listed")+"</td><td>"+(d[3]||"Active")+"</td></tr>"}).join("");
+})();
+
+/* 5. compensation */
+var C=[["Salary",60723.84,"s1"],["Retirement",36230.71,"s2"],["Health insurance",9500.56,"s3"],["FICA",4341.72,"s4"]],ctot=110808.28;
+C.forEach(function(c,i){var pct=c[1]/ctot*100;var d=el("div",{style:"flex:"+c[1]+" 0 0;background:var(--"+c[2]+")",class:"k"+(i+1)},pct>12?Math.round(pct)+"%":"");
+  tipOn(d,"<b>"+c[0]+"</b><br>$"+c[1].toLocaleString("en-US",{minimumFractionDigits:2})+"<br>"+pct.toFixed(1)+"% of total compensation");$("#comp").appendChild(d);
+  $("#compLegend").appendChild(el("li",null,'<i style="background:var(--'+c[2]+')"></i>'+c[0]+" $"+Math.round(c[1]).toLocaleString("en-US")))});
+$("#compTable").innerHTML="<tr><th>Component</th><th class=n>Amount</th><th class=n>Share</th></tr>"+C.concat([["Life insurance",11.46]]).map(function(c){return "<tr><td>"+c[0]+"</td><td class=n>$"+c[1].toLocaleString("en-US",{minimumFractionDigits:2})+"</td><td class=n>"+(c[1]/ctot*100).toFixed(1)+"%</td></tr>"}).join("")+"<tr><td>Total</td><td class=n>$110,808.28</td><td class=n>100%</td></tr>";
+
+/* pooling calculator */
+function num(id,lo,hi){var v=parseFloat($(id).value);if(isNaN(v))v=lo;return Math.min(hi,Math.max(lo,v))}
+function pool(){var n=num("#poolN",2,24),st=num("#poolStaff",1,8),sal=num("#poolSal",30000,1e6),load=num("#poolLoad",0,200)/100,tool=num("#poolTool",0,1e7);
+  $("#pN").textContent=n;$("#pS").textContent=st;$("#pL").textContent=Math.round(load*100)+"%";
+  var team=st*sal*(1+load),per=team/n+tool,pools=Math.ceil(120/n),alone=st*sal*(1+load)+tool;
+  $("#poolCost").textContent=usd(per);
+  var box=$("#counties");box.innerHTML="";var left=120;
+  for(var p=0;p<pools;p++){var k=Math.min(n,left);left-=k;var g=el("span",{class:"pool"});for(var j=0;j<k;j++)g.appendChild(el("i"));box.appendChild(g)}
+  box.setAttribute("aria-label","120 counties grouped into "+pools+" pools of up to "+n);
+  $("#poolText").innerHTML="Covering all 120 counties this way takes <strong>"+pools+" pools</strong> and <strong>"+(pools*st)+" people</strong> statewide. The same team hired by one county alone would cost "+usd(alone)+" a year.";
+  var seats=st*1800/8760;
+  $("#poolCover").innerHTML=seats>=1?"A team of "+st+" can keep "+seats.toFixed(1)+" seats filled around the clock.":"A team of "+st+" fills <strong>"+Math.round(seats*100)+"%</strong> of one round-the-clock seat. Nights and weekends need an outside monitoring service or a bigger pool."}
+["#poolN","#poolStaff","#poolSal","#poolLoad","#poolTool"].forEach(function(i){$(i).addEventListener("input",pool)});pool();
+
+/* contractor vs employee */
+function seat(){var rate=num("#cRate",30,1000),sal=num("#cSal",30000,1e6),load=num("#cLoad",0,200)/100,train=num("#cTrain",0,1e6),turn=num("#cTurn",0,100)/100,back=num("#cBack",0,12);
+  $("#cL").textContent=Math.round(load*100)+"%";$("#cT").textContent=Math.round(turn*100)+"%";$("#cB").textContent=back;
+  var con=rate*1920,tcost=turn*(back/12)*con,emp=sal*(1+load)+train+tcost,be=(con-train-tcost)/(1+load),mx=Math.max(con,emp,1);
+  var vs=$("#vs");vs.innerHTML="";[["Contractor",con],["Employee",emp]].forEach(function(r){var row=el("div",{class:"row"});row.appendChild(el("div",{class:"lab"},r[0]));
+    var tr=el("div",{class:"track"});tr.appendChild(el("i",{class:"fill",style:"width:"+(r[1]/mx*100)+"%"}));row.appendChild(tr);row.appendChild(el("div",{class:"v"},usd(r[1])));vs.appendChild(row)});
+  $("#cBreak").textContent=be>0?usd(be):"None";
+  var diff=con-emp;
+  $("#cText").innerHTML=(diff>=0?"With these inputs the employee costs <strong>"+usd(diff)+" less</strong> per year.":"With these inputs the contractor costs <strong>"+usd(-diff)+" less</strong> per year.")+" Expected turnover adds "+usd(tcost)+" to the employee's cost. The state's average salary across all jobs was $60,724 in FY 2023–24, so the question is whether the pay grade can reach the salary that keeps this person."}
+["#cRate","#cSal","#cLoad","#cTrain","#cTurn","#cBack"].forEach(function(i){$(i).addEventListener("input",seat)});seat();
+
+/* explorers */
+function explorer(host,items,labels){var list=el("div",{role:"tablist","aria-orientation":"vertical"}),panel=el("div",{role:"tabpanel",tabindex:"0","aria-live":"polite"});
+  function pick(i,focus){[].forEach.call(list.children,function(b,j){b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});
+    var it=items[i];panel.innerHTML="<h4>"+it.h+"</h4><dl>"+it.d.map(function(x,k){return "<div><dt>"+labels[k]+"</dt><dd>"+x+"</dd></div>"}).join("")+"</dl>";if(focus)list.children[i].focus()}
+  items.forEach(function(it,i){var b=el("button",{role:"tab",type:"button"},it.t+"<small>"+it.s+"</small>");
+    b.addEventListener("click",function(){pick(i)});
+    b.addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();pick((i+1)%items.length,true)}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();pick((i+items.length-1)%items.length,true)}});
+    list.appendChild(b)});
+  host.appendChild(list);host.appendChild(panel);pick(0)}
+
+explorer($("#arch"),[
+ {t:"Access",s:"Zero trust front door",h:"Check every request, wherever it comes from",d:[
+  "Each request is verified by who is asking and from what device. Being inside the office network earns nothing."+ref(34)+" Identity and access management is seventh on the state CIO strategy list and fourth on the technology list."+ref(1),
+  "An identity-aware proxy in front of every application. Cloudflare's version is part of its Zero Trust suite, and other vendors sell equivalents.",
+  "It replaces the VPN-and-firewall perimeter that a one-person IT shop struggles to keep patched. Someone still has to own the identity directory and the access rules.",
+  "Kentucky's enterprise security controls already require multi-factor authentication for privileged and ordinary accounts, and bar personal devices from connecting directly to the state network."+ref(13)+" A zero trust front door enforces both in one place."]},
+ {t:"Compute",s:"Where the logic runs",h:"Rent the runtime, not the servers",d:[
+  "The core of the application. Business logic lives here and calls the other layers. Serverless platforms scale automatically and let developers work on the use case instead of the infrastructure."+ref(31),
+  "Cloudflare Workers, which speaks standard HTTP and TCP so it can call services hosted anywhere."+ref(31),
+  "No servers to size, patch or replace. The team needs people who can write and review application code, not people who rack hardware.",
+  "CIO-126 allows AI-generated code to be deployed only after COT has identified and mitigated its risks, and the code must be annotated."+ref(9)]},
+ {t:"Inference",s:"The model itself",h:"Call a model as a service, and keep the right to switch",d:[
+  "The layer that gives the application its AI capability. An agency can host models itself or call an inference service over a standard REST interface."+ref(31),
+  "Workers AI, or any other provider reached over the same kind of interface."+ref(31),
+  "No GPUs to buy or run. The scarce skill becomes evaluating models and writing contract terms.",
+  "High-risk AI systems are off the table for state agencies. Confidential data can't go into public third-party models without written consent, and contracts must bar vendors from training on state data unless the agency head approves."+ref(9)]},
+ {t:"Vector search",s:"Finding the right passage",h:"Let the model answer from agency documents",d:[
+  "Similarity search over stored text, used in retrieval-augmented generation so a model answers from an agency's own documents instead of from memory."+ref(31),
+  "Vectorize, or a self-hosted vector database."+ref(31),
+  "One less specialized database to operate. Someone still decides which documents go in.",
+  "CIO-126 restricts putting non-public material into generative AI."+ref(9)+" Read that section before indexing anything internal. Logging each retrieval is what makes the system auditable later."]},
+ {t:"Data and storage",s:"What the app remembers",h:"Keep state where you can account for it",d:[
+  "Databases and object storage hold users, sessions and records. Self-hosted and managed options both exist."+ref(31),
+  "D1 for relational data and R2 for objects."+ref(31),
+  "Backups, replication and capacity become the provider's job. Retention schedules and access reviews stay yours.",
+  "Confirm each storage service is inside the provider's government authorization boundary before state data goes in. The August 2026 announcement doesn't list products."+ref(32)]}
+],["What it is","Worked example","What it takes off a small team","Kentucky rule to design for"]);
+
+explorer($("#gov"),[
+ {t:"Auditability",s:"The October 2024 finding",h:"Cabinets could audit half of their AI systems",d:[
+  "Legislative staff found cabinets able to audit the performance and capabilities of half of 38 inventoried systems."+ref(5),
+  "A Gatekeeper sits between an agent and each outside service and logs every action the agent or app performs."+ref(36)+" Administrator access to a workspace is recorded in a deployment-wide log before any data is returned, and the call returns nothing if the record can't be written."+ref(38),
+  "A log is only evidence. Someone has to read it and know what a bad entry looks like."]},
+ {t:"Human review",s:"CIO-126",h:"No consequential decision without a person",d:[
+  "State policy says no consequential decision shall be made without human review."+ref(9),
+  "Actions with side effects wait for a person to approve or deny them. The agent keeps working against a simulated result in the meantime, and the person can approve the queue later, one by one or in bulk."+ref(36),
+  "Reviewers need to understand the work they're approving. Bulk approval can turn into rubber-stamping if nobody has time."]},
+ {t:"Data limits",s:"CIO-126",h:"Confidential data stays out of public models",d:[
+  "Personal or confidential data may not go into public third-party AI models without written consent, and vendors may not train on state data without the agency head's written approval."+ref(9),
+  "Agents and apps start with access to nothing. A user introduces one specific resource at a time. Each app runs in a sandbox that can't send data to the internet without explicit consent, and the deployer picks the model provider, self-hosted models included."+ref(36),
+  "Choosing the model and negotiating its contract terms is still procurement and legal work."]},
+ {t:"AI-written code",s:"CIO-126",h:"This is the part that doesn't fit yet",d:[
+  "AI-generated code may be deployed only after COT has identified and mitigated its risks, and it must be clearly annotated."+ref(9),
+  "The platform's premise is that staff ask an agent to build small apps for themselves. App templates, called Blueprints, are shared as code, so a reviewed catalog is possible."+ref(36)+" Unreviewed personal apps would run straight into this rule.",
+  "COT would need an approved procedure and reviewers before any agency turned this on. That's a staffing cost, and it lands on the most stretched team."]},
+ {t:"High-risk systems",s:"CIO-126",h:"No software decides this one",d:[
+  "State agencies may not use high-risk AI systems, meaning systems that make, or substantially influence, consequential decisions."+ref(9),
+  "None. Whether a use is high-risk is a judgment about the decision being made, and no platform feature makes it.",
+  "People who understand both the program and the technology. This is the skill Kentucky most needs to grow."]}
+],["Kentucky's requirement","Mechanism in Cloudflare OS","What still takes people"]);
+})();
+  </script>
+</BaseLayout>
