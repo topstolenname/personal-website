@@ -4,10 +4,22 @@ import { getCollection } from 'astro:content';
 
 const papers = (await getCollection('research')).map((p) => ({ id: p.id, kind: 'Paper', ...p.data }));
 const posts = (await getCollection('blog')).map((p) => ({ id: p.id, kind: 'Essay', ...p.data }));
-const items = [...papers, ...posts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+// Interactive pages that live in src/pages/writing/ instead of a content collection.
+const reports = [
+  {
+    id: 'kentucky-gov-tech-workforce',
+    kind: 'Report',
+    title: "Kentucky's government tech workforce: a diagnosis",
+    date: '2026-12-16',
+    description:
+      'What the public record shows about Kentucky state and local government IT capacity as of December 2026, with every figure linked to its source, and what a repair could look like.',
+    tags: ['kentucky', 'public-sector', 'ai-governance', 'workforce', 'zero-trust'],
+  },
+];
+const items = [...papers, ...posts, ...reports].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 ---
 
-<BaseLayout title="Writing" description="Papers and essays by Tristan Jessup on AI governance, multi-agent systems, and evidence-first AI.">
+<BaseLayout title="Writing" description="Papers, essays and reports by Tristan Jessup on AI governance, multi-agent systems, and evidence-first AI.">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
     <header class="mb-10 fade-in">
       <p class="eyebrow">Writing</p>
